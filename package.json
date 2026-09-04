@@ -1,0 +1,11 @@
+{
+  "name": "html-ppt-to-pdf-skill",
+  "version": "0.1.0",
+  "description": "Agent skill for exporting full-viewport HTML slide decks to verified 16:9 PDF files.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "playwright": "^1.62.1"
+  }
+}

@@ -1,0 +1,25 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: python -m pip install -r requirements.txt
+      - run: node --check scripts/export_html_ppt_to_pdf.mjs
+      - run: python -m py_compile scripts/verify_pdf.py
+      - run: node scripts/export_html_ppt_to_pdf.mjs tests/fixtures/two-slide.html tmp/test.pdf
+      - run: python scripts/verify_pdf.py tmp/test.pdf --expected-pages 2 --render-dir tmp/qa

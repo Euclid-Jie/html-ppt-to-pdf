@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+*.py[cod]
+tmp/
+output/
+*.pdf
+.DS_Store
+_user_meta.json

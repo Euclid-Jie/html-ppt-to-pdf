@@ -1,0 +1,4 @@
+interface:
+  display_name: "HTML PPT to PDF"
+  short_description: "Export HTML slide decks to verified 16:9 PDF files"
+  default_prompt: "Use $html-ppt-to-pdf to export this HTML slide deck as a PDF and visually verify every page."
